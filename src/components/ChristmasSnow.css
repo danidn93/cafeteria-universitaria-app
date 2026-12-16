@@ -24,3 +24,29 @@
 @media (prefers-reduced-motion: reduce) {
   .christmas-snow__flake { animation: none; display: none; }
 }
+
+/* Local, lightweight illustrations; the overlay never captures input. */
+.festive-lights { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-around; height:24px; border-top:2px solid #234b3d; }
+.festive-lights i { position:relative; width:8px; height:15px; border-radius:45%; background:var(--bulb); box-shadow:0 0 9px var(--bulb); animation:festive-glow 2s ease-in-out infinite alternate; }
+.festive-lights i::before { content:''; position:absolute; top:0; left:1px; right:1px; height:4px; background:#274b40; border-radius:1px; }
+.festive-snowbank { position:absolute; bottom:0; left:0; right:0; height:22px; background:radial-gradient(ellipse 36px 19px at 36px 23px,#f4fbff 98%,transparent 100%) 0 0/72px 24px repeat-x; opacity:.92; }
+.festive-snowbank--swept { animation:festive-bank 16s linear both; }
+.festive-sleigh { position:absolute; left:0; width:clamp(190px, 42vw, 340px); animation:festive-flight 9s linear both; }
+.festive-penguin { position:absolute; width:clamp(75px, 15vw, 115px); height:auto; aspect-ratio:120/130; }
+.festive-penguin--sweep { left:0; bottom:8px; animation:festive-walk 16s linear both; }
+.festive-penguin--sweep svg { animation:festive-waddle .65s ease-in-out infinite alternate; }
+.festive-broom { transform-origin:83px 72px; animation:festive-brush .65s ease-in-out infinite alternate; }
+.festive-penguin--left { left:0; top:42%; animation:festive-peek-left 5s ease-in-out both; }
+.festive-penguin--right { right:0; top:42%; animation:festive-peek-right 5s ease-in-out both; }
+.festive-eyes { transform-origin:57px 42px; animation:festive-blink 3s infinite; }
+@keyframes festive-glow { from { opacity:.45; } to { opacity:1; } }
+@keyframes festive-flight { from { transform:translate3d(-110% , 85px,0) rotate(-8deg); } to { transform:translate3d(105vw,-100px,0) rotate(-8deg); } }
+@keyframes festive-walk { from { transform:translateX(-120%); } to { transform:translateX(105vw); } }
+@keyframes festive-waddle { from { transform:rotate(-3deg); } to { transform:rotate(3deg); } }
+@keyframes festive-brush { from { transform:rotate(-13deg); } to { transform:rotate(12deg); } }
+@keyframes festive-bank { 0% { background-position:0 0; } 100% { background-position:72px 0; } }
+@keyframes festive-peek-left { 0%,100% { transform:translateX(-105%) rotate(15deg); } 20%,80% { transform:translateX(-25%) rotate(15deg); } }
+@keyframes festive-peek-right { 0%,100% { transform:translateX(105%) rotate(-15deg); } 20%,80% { transform:translateX(25%) rotate(-15deg); } }
+@keyframes festive-blink { 0%,45%,49%,100% { transform:scaleY(1); } 47% { transform:scaleY(.12); } }
+@media (max-width:600px) { .festive-lights i:nth-child(2n) { display:none; } }
+@media (prefers-reduced-motion:reduce) { .festive-lights i { animation:none; } .festive-sleigh,.festive-penguin { display:none; } .festive-snowbank { animation:none; } }

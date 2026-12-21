@@ -2,6 +2,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 import ChristmasSnow from '@/components/ChristmasSnow';
+import Recap2026 from '@/components/Recap2026';
 import { useAuth } from '@/context/AuthContext';
 import type { SessionUser } from '@/context/AuthContext';
 import { supabase } from '@/services/supabaseClient';
@@ -356,6 +357,8 @@ export default function Home() {
   const [minH, setMinH] = useState<string>('100svh');
   const [currentTime, setCurrentTime] = useState(() => new Date());
   const [showChristmasSnow, setShowChristmasSnow] = useState(() => isChristmasSeason());
+  const [recapOpen, setRecapOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
 
   useEffect(() => {
@@ -1294,7 +1297,7 @@ export default function Home() {
           />
         </div>
 
-        <Sheet>
+        <Sheet open={settingsOpen} onOpenChange={setSettingsOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon">
               <Settings className="h-5 w-5" />
@@ -1316,6 +1319,8 @@ export default function Home() {
               />
 
               <ChangePasswordDialog user={user} triggerAsRow />
+
+              <SheetActionRow icon={<Trophy className="h-4 w-4" />} label="Mi resumen 2026" onClick={() => { setSettingsOpen(false); setRecapOpen(true); }} />
 
               <SugerenciasDialog
                 user={user}
@@ -1341,6 +1346,7 @@ export default function Home() {
       />
 
       <main className="container mx-auto px-4 py-6">
+        {user && <Recap2026 userId={user.id} name={user.name || "Usuario UNEMI"} cafeterias={cafeterias} open={recapOpen} onOpenChange={setRecapOpen} /> }
         <Tabs
           value={activeTab}
           onValueChange={(v) => setActiveTab(v as 'menu' | 'pedidos')}

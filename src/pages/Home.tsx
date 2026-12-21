@@ -1213,8 +1213,8 @@ export default function Home() {
   }, [items]);
 
   return (
-    <div className="unemi text-white relative pb-24" style={{ minHeight: minH }}>
-      {showChristmasSnow && <ChristmasSnow />}
+    <div className={`unemi text-white relative pb-24${showChristmasSnow ? ' unemi--christmas' : ''}`} style={{ minHeight: minH }}>
+      {showChristmasSnow && <ChristmasSnow date={currentTime} />}
       <div className="fixed inset-0 -z-20 bg-[hsl(200_100%_13.5%)] overflow-hidden">
         {cachedBgSrc ? (
           <img
@@ -1477,7 +1477,7 @@ export default function Home() {
             <motion.div
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
-              className="fixed bottom-4 right-4 z-50"
+              className="fixed bottom-4 right-4 z-50 festive-order-button"
             >
               <Button
                 variant="default"

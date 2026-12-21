@@ -1,6 +1,7 @@
 import { useMemo, useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import './ChristmasSnow.css';
+import ChristmasScene from './ChristmasScene';
 
 type Snowflake = {
   left: string;
@@ -11,7 +12,7 @@ type Snowflake = {
   drift: string;
 };
 
-export default function ChristmasSnow() {
+export default function ChristmasSnow({ date }: { date: Date }) {
   const flakes = useMemo<Snowflake[]>(() =>
     Array.from({ length: 35 }, (_, i) => ({
       left: `${(i * 37.618) % 100}%`,
@@ -26,6 +27,7 @@ export default function ChristmasSnow() {
   return (
     <div className="christmas-snow" aria-hidden="true">
       <ChristmasCharacters />
+      <ChristmasScene date={date} />
       {flakes.map((flake, index) => (
         <span
           key={index}

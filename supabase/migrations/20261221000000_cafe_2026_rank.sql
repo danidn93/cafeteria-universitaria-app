@@ -6,7 +6,7 @@
 -- Do not use this function as an authorization check; app_session is not a signed JWT.
 begin;
 create or replace function public.get_user_2026_cafe_rank(p_user_id uuid)
-returns table(position bigint, participants bigint)
+returns table("position" bigint, participants bigint)
 language sql
 stable
 security definer
@@ -21,11 +21,11 @@ as $$
       and p.user_id is not null
     group by p.user_id
   ), ranked as (
-    select user_id, rank() over(order by n desc) as position,
+    select user_id, rank() over(order by n desc) as "position",
       count(*) over() as participants
     from totals
   )
-  select r.position, r.participants from ranked r where r.user_id = p_user_id;
+  select r."position", r.participants from ranked r where r.user_id = p_user_id;
 $$;
 revoke all on function public.get_user_2026_cafe_rank(uuid) from public;
 grant execute on function public.get_user_2026_cafe_rank(uuid) to anon, authenticated;

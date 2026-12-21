@@ -200,3 +200,154 @@
   .festive-elf, .festive-elf-leg { animation: none; }
   .festive-kings { transition: none; }
 }
+
+/* Calendar-based transition: Christmas Day and New Year in continental Ecuador. */
+.festive-nativity--born .festive-nativity-star {
+  filter: drop-shadow(0 0 5px #ffda64);
+  animation: festive-bethlehem-glow 3.5s ease-in-out infinite alternate;
+}
+.festive-baby-jesus { filter: drop-shadow(0 0 2px #ffedaf); }
+@keyframes festive-bethlehem-glow {
+  from { filter: drop-shadow(0 0 2px #ffdd72); }
+  to { filter: drop-shadow(0 0 7px #ffdd72); }
+}
+
+/* New Year's greeting stays between the garland and the Home header. */
+.christmas-snow--newyear ~ header {
+  padding-top: calc(100px + env(safe-area-inset-top, 0px));
+}
+.festive-newyear-message {
+  position: absolute;
+  z-index: 2;
+  top: calc(36px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, transparent, #001d2ce0 20%, #001d2ce0 80%, transparent);
+  text-align: center;
+}
+.festive-newyear-message span {
+  color: #ffe1a0;
+  font: 800 clamp(27px, 7vw, 42px)/1 "Aventura", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .065em;
+  text-shadow: 0 2px 0 #a7681c, 0 0 12px #ffb73c88;
+  padding: 4px 12px;
+  white-space: nowrap;
+  animation: festive-year-glow 4s ease-in-out infinite alternate;
+}
+@keyframes festive-year-glow {
+  from { text-shadow: 0 2px 0 #a7681c, 0 0 5px #ffb73c66; }
+  to { text-shadow: 0 2px 0 #a7681c, 0 0 14px #ffb73caa; }
+}
+
+/* The effigy is present Dec 26–31; the order action stays above it. */
+.unemi.unemi--christmas.unemi--monigote {
+  --festive-monigote-width: clamp(74px, 10vw, 116px);
+  --festive-ground-height: 190px;
+}
+.festive-monigote {
+  position: absolute;
+  z-index: 2;
+  right: clamp(3px, 1.6vw, 20px);
+  bottom: 3px;
+  width: var(--festive-monigote-width, 100px);
+  aspect-ratio: 108 / 154;
+  line-height: 0;
+  isolation: isolate;
+}
+.festive-monigote > svg { position: absolute; inset: 0; overflow: visible; }
+.festive-monigote--burning .festive-monigote-body { opacity: .86; }
+.festive-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: festive-flame-dance 1.4s ease-in-out alternate infinite;
+}
+.festive-flame--front { animation-duration: 1.05s; animation-delay: -.5s; }
+@keyframes festive-flame-dance {
+  0% { transform: skewX(-5deg) scaleY(.88); }
+  100% { transform: skewX(5deg) scaleY(1.06); }
+}
+.festive-monigote-smoke, .festive-monigote-sparks, .festive-camareta-simulation {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.festive-monigote-smoke { z-index: -1; }
+.festive-monigote-smoke i {
+  position: absolute; bottom: 58%; left: 52%; width: 24px; height: 24px;
+  border-radius: 50%; background: radial-gradient(circle, #aaa8a36b, #77777322 45%, transparent 72%);
+  opacity: 0; animation: festive-smoke-rise 4.2s ease-out infinite;
+}
+@keyframes festive-smoke-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  18% { opacity: .65; }
+  100% { opacity: 0; transform: translate(var(--smoke-x), -85px) scale(2.1); }
+}
+.festive-monigote-sparks { z-index: 3; }
+.festive-monigote-sparks i {
+  position: absolute; left: 50%; bottom: 34%; width: 3px; height: 3px;
+  background: #fff0a5; box-shadow: 0 0 3px #ffad35; border-radius: 50%;
+  opacity: 0; animation: festive-ember 3s ease-out infinite;
+}
+@keyframes festive-ember {
+  0%, 12% { opacity: 0; transform: translate(0,0) scale(.8); }
+  20% { opacity: 1; }
+  65%, 100% { opacity: 0; transform: translate(var(--spark-x),var(--spark-y)) scale(.25); }
+}
+.festive-camareta-simulation { z-index: 4; }
+.festive-camareta-simulation span {
+  position: absolute; width: 42px; height: 42px;
+  opacity: 0; transform: translate(-50%, 50%) scale(.3);
+  animation: festive-local-burst 7.8s ease-out infinite both;
+}
+@keyframes festive-local-burst {
+  0%, 6% { opacity: 0; transform: translate(-50%,50%) scale(.2); }
+  9% { opacity: .9; transform: translate(-50%,50%) scale(.8); }
+  16%, 100% { opacity: 0; transform: translate(-50%,50%) scale(1.25); }
+}
+
+/* Behind content, inside the existing fixed dark blue background. */
+.festive-fireworks {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.festive-firework {
+  position: absolute; aspect-ratio: 1;
+  color: var(--firework-color);
+  max-width: 48vw; opacity: 0; transform: translate(-50%, -50%) scale(.2);
+  filter: drop-shadow(0 0 5px currentColor);
+  animation: festive-firework-bloom 7s ease-out infinite;
+}
+@keyframes festive-firework-bloom {
+  0%, 12% { opacity: 0; transform: translate(-50%,-50%) scale(.15); }
+  26% { opacity: .66; transform: translate(-50%,-50%) scale(.75); }
+  48% { opacity: .35; }
+  70%, 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.2); }
+}
+@media (max-width: 900px) {
+  .festive-ground--monigote .festive-kings {
+    bottom: max(calc(4px + (1 - var(--journey)) * 38px),
+      calc(var(--festive-monigote-width, 74px) * 154 / 108 + 7px));
+  }
+}
+@media (max-width: 600px) {
+  .unemi.unemi--christmas.unemi--monigote {
+    --festive-monigote-width: clamp(57px, 16vw, 67px);
+    --festive-ground-height: 150px;
+  }
+}
+@media (max-height: 480px) {
+  .unemi.unemi--christmas.unemi--monigote {
+    --festive-monigote-width: 45px;
+    --festive-ground-height: 112px;
+  }
+  .festive-ground--monigote .festive-kings { bottom: 72px; }
+  .festive-newyear-message { height: 38px; }
+  .christmas-snow--newyear ~ header { padding-top: calc(82px + env(safe-area-inset-top, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-newyear-message span, .festive-flame,
+  .festive-nativity--born .festive-nativity-star { animation: none; }
+  .festive-monigote-smoke, .festive-monigote-sparks, .festive-camareta-simulation { display: none; }
+  .festive-firework { animation: none; opacity: .38; transform: translate(-50%,-50%) scale(.85); }
+}

@@ -1,21 +1,10 @@
 import type { CSSProperties } from 'react';
+import { seasonalDates } from './seasonalDates';
+import { NewYearMonigote } from './NewYearDecorations';
 
-const ecuadorCalendar = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Guayaquil', year: 'numeric', month: 'numeric', day: 'numeric',
-});
-
-// The journey is based on calendar days, not on how often the app is opened.
+// Retain the existing exported calendar helper.
 export function kingsJourney(date: Date): number {
-  const parts = ecuadorCalendar.formatToParts(date);
-  const read = (type: string) => Number(parts.find(part => part.type === type)?.value);
-  const year = read('year');
-  const month = read('month');
-  const day = read('day');
-  const seasonYear = month === 1 ? year - 1 : year;
-  const start = Date.UTC(seasonYear, 11, 21);
-  const end = Date.UTC(seasonYear + 1, 0, 6);
-  const today = Date.UTC(year, month - 1, day);
-  return Math.min(1, Math.max(0, (today - start) / (end - start)));
+  return seasonalDates(date).journey;
 }
 
 function Tree() {
@@ -34,7 +23,7 @@ function Tree() {
   </svg>;
 }
 
-function Nativity() {
+function Nativity({ born }: { born: boolean }) {
   return <svg viewBox="0 0 220 132" width="100%" height="100%">
     <ellipse cx="110" cy="124" rx="105" ry="8" fill="#071d25" opacity=".38"/>
     <path d="M22 60 110 19 198 60V119H22Z" fill="#503b30"/>
@@ -63,12 +52,22 @@ function Nativity() {
       <path d="M36 48H46" stroke="#e6b68e" strokeWidth="6" strokeLinecap="round"/>
       <path d="M45 73V12Q57 4 57 17" fill="none" stroke="#6f4d30" strokeWidth="3.5" strokeLinecap="round"/>
     </g>
-    {/* Empty manger: only straw, deliberately no child figure. */}
+    {/* The manger remains empty until Christmas Day in Ecuador. */}
     <g transform="translate(87 84)">
       <path d="M3 13 13 31H33L43 13Z" fill="#956136" stroke="#6b442b" strokeWidth="2"/>
       <ellipse cx="23" cy="12" rx="20" ry="6" fill="#efcf82"/>
       <path d="m6 12 12-4m-6 8 15-10m-6 12 14-9m-6 6 11-3" stroke="#b98b3b" strokeWidth="1.5" strokeLinecap="round"/>
       <path d="m14 29-6 9m24-9 6 9" stroke="#6b442b" strokeWidth="4" strokeLinecap="round"/>
+      {born && <g className="festive-baby-jesus">
+        <ellipse cx="17" cy="6" rx="11" ry="10" fill="#ffdf80" opacity=".7"/>
+        <ellipse cx="17" cy="6" rx="8.5" ry="7.5" fill="none" stroke="#fff2b6" strokeWidth="1.5"/>
+        <path d="M22 9Q32 4 38 12Q35 20 22 15Z" fill="#fff7e8" stroke="#d5b681" strokeWidth="1.1"/>
+        <path d="M26 9 33 15M30 8 36 12" stroke="#e4c999" strokeWidth="1"/>
+        <circle cx="17" cy="7" r="6.2" fill="#efc19e" stroke="#ae7b5d" strokeWidth=".7"/>
+        <path d="M12 5Q16 0 21 5" stroke="#8d5d39" strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+        <path d="M14 8q1 1 2 0m3 0q1 1 2 0" stroke="#795443" strokeWidth=".8" fill="none" strokeLinecap="round"/>
+        <path d="M16 10.5q1.5 1 3 0" stroke="#b46e55" strokeWidth=".6" fill="none"/>
+      </g>}
       <path d="M7 17h32" stroke="#d39d59" strokeWidth="2"/>
     </g>
   </svg>;
@@ -118,11 +117,13 @@ function Elf() {
 }
 
 export default function ChristmasScene({ date }: { date: Date }) {
-  const progress = kingsJourney(date);
-  return <div className="festive-ground">
+  const season = seasonalDates(date);
+  const progress = season.journey;
+  return <div className={'festive-ground'+(season.monigote ? ' festive-ground--monigote' : '')}>
     <div className="festive-tree"><Tree/></div>
-    <div className="festive-nativity"><Nativity/></div>
+    <div className={'festive-nativity'+(season.born ? ' festive-nativity--born' : '')}><Nativity born={season.born}/></div>
     <div className="festive-kings" style={{ '--journey': progress } as CSSProperties}><Kings/></div>
     <div className="festive-elf"><Elf/></div>
+    {season.monigote && <NewYearMonigote burning={season.burning}/> }
   </div>;
 }

@@ -2,6 +2,8 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 import ChristmasSnow from '@/components/ChristmasSnow';
+import { seasonalDates } from '@/components/seasonalDates';
+import { NewYearFireworks } from '@/components/NewYearDecorations';
 import Recap2026 from '@/components/Recap2026';
 import { useAuth } from '@/context/AuthContext';
 import type { SessionUser } from '@/context/AuthContext';
@@ -174,11 +176,6 @@ const isWithinHorario = (horarioArr: unknown, horarioTexto?: string | null, now 
   const end = Number(match[3]) * 60 + Number(match[4]);
   const current = now.getHours() * 60 + now.getMinutes();
   return start <= end ? current >= start && current <= end : current >= start || current <= end;
-};
-
-const isChristmasSeason = (date = new Date()): boolean => {
-  const month = date.getMonth();
-  return month === 10 || month === 11 || (month === 0 && date.getDate() <= 6);
 };
 
 const playReadySound = () => {
@@ -356,18 +353,23 @@ export default function Home() {
 
   const [minH, setMinH] = useState<string>('100svh');
   const [currentTime, setCurrentTime] = useState(() => new Date());
-  const [showChristmasSnow, setShowChristmasSnow] = useState(() => isChristmasSeason());
+  const season = seasonalDates(currentTime);
+  const showChristmasSnow = season.christmasSeason;
   const [recapOpen, setRecapOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isMobileViewport, setIsMobileViewport] = useState(false);
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      const now = new Date();
-      setCurrentTime(now);
-      setShowChristmasSnow(isChristmasSeason(now));
-    }, 60000);
-    return () => window.clearInterval(interval);
+    let timer: number;
+    const refresh = () => {
+      window.clearTimeout(timer);
+      setCurrentTime(new Date());
+      // Align calendar changes with the beginning of the next local minute.
+      timer = window.setTimeout(refresh, 60000 - (Date.now() % 60000) + 30);
+    };
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
+    return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', refresh); };
   }, []);
 
   const [items, setItems] = useState<Item[]>([]);
@@ -1216,7 +1218,7 @@ export default function Home() {
   }, [items]);
 
   return (
-    <div className={`unemi text-white relative pb-24${showChristmasSnow ? ' unemi--christmas' : ''}`} style={{ minHeight: minH }}>
+    <div className={`unemi text-white relative pb-24${showChristmasSnow ? ' unemi--christmas' : ''}${season.monigote ? ' unemi--monigote' : ''}`} style={{ minHeight: minH }}>
       {showChristmasSnow && <ChristmasSnow date={currentTime} />}
       <div className="fixed inset-0 -z-20 bg-[hsl(200_100%_13.5%)] overflow-hidden">
         {cachedBgSrc ? (
@@ -1230,6 +1232,7 @@ export default function Home() {
         ) : null}
 
         <div className="fixed inset-0 bg-[hsl(200_100%_13.5%/_0.88)]" />
+        {season.newYearCelebration && <NewYearFireworks/>}
       </div>
 
       <header className="p-4 flex justify-between items-start">

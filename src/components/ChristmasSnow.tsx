@@ -2,6 +2,7 @@ import { useMemo, useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import './ChristmasSnow.css';
 import ChristmasScene from './ChristmasScene';
+import { seasonalDates } from './seasonalDates';
 
 type Snowflake = {
   left: string;
@@ -24,9 +25,11 @@ export default function ChristmasSnow({ date }: { date: Date }) {
     })),
   []);
 
+  const season = seasonalDates(date);
   return (
-    <div className="christmas-snow" aria-hidden="true">
+    <div className={'christmas-snow'+(season.newYearCelebration ? ' christmas-snow--newyear' : '')} aria-hidden="true">
       <ChristmasCharacters />
+      {season.newYearCelebration && <div className="festive-newyear-message"><span>FELIZ {season.newYear}</span></div> }
       <ChristmasScene date={date} />
       {flakes.map((flake, index) => (
         <span

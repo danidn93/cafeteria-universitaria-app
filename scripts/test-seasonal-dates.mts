@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { seasonalDates } from '../src/components/seasonalDates.ts';
+
+const date = (iso: string) => seasonalDates(new Date(iso));
+assert.equal(date('2026-12-25T04:59:59Z').born, false);
+assert.equal(date('2026-12-25T05:00:00Z').born, true);
+assert.equal(date('2026-12-26T04:59:59Z').monigote, false);
+assert.equal(date('2026-12-26T05:00:00Z').monigote, true);
+assert.equal(date('2026-12-26T05:00:00Z').burning, false);
+assert.equal(date('2026-12-31T04:59:59Z').newYearCelebration, false);
+assert.equal(date('2026-12-31T05:00:00Z').burning, true);
+assert.equal(date('2026-12-31T05:00:00Z').newYearCelebration, true);
+assert.equal(date('2026-12-31T05:00:00Z').newYear, 2027);
+assert.equal(date('2027-01-01T04:59:59Z').burning, true);
+assert.equal(date('2027-01-01T05:00:00Z').monigote, false);
+assert.equal(date('2027-01-01T05:00:00Z').newYearCelebration, true);
+assert.equal(date('2027-01-02T05:00:00Z').newYearCelebration, false);
+assert.equal(date('2027-01-06T05:00:00Z').journey, 1);
+assert.equal(date('2027-01-06T05:00:00Z').born, true);
+assert.equal(date('2027-01-07T05:00:00Z').christmasSeason, false);
+assert.equal(date('2026-12-22T05:00:00Z').journey, 1/16);
+assert.equal(date('2027-12-31T05:00:00Z').newYear, 2028);
+console.log('Ecuador holiday calendar: Nativity, monigote, fireworks, greeting, Kings and rollover passed.');

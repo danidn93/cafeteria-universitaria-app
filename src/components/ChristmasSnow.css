@@ -26,9 +26,49 @@
 }
 
 /* Local, lightweight illustrations; the overlay never captures input. */
-.festive-lights { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-around; height:24px; border-top:2px solid #234b3d; }
-.festive-lights i { position:relative; width:8px; height:15px; border-radius:45%; background:var(--bulb); box-shadow:0 0 9px var(--bulb); animation:festive-glow 2s ease-in-out infinite alternate; }
-.festive-lights i::before { content:''; position:absolute; top:0; left:1px; right:1px; height:4px; background:#274b40; border-radius:1px; }
+/* Reserve the illuminated strip above Home's greeting during the season. */
+.christmas-snow ~ header { padding-top: calc(48px + env(safe-area-inset-top, 0px)); }
+
+.festive-lights {
+  position: absolute;
+  z-index: 2;
+  top: calc(3px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  height: 36px;
+  padding: 2px 5px 0;
+  border-top: 3px solid #32735c;
+}
+.festive-lights i {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(10px, 1.9vw, 15px);
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 45% 45% 55% 55%;
+  background: radial-gradient(ellipse at 34% 30%, #fff 0%, var(--bulb) 40%, var(--bulb) 75%, #36363c 140%);
+  box-shadow: 0 0 6px 2px var(--bulb), 0 0 15px 3px var(--bulb);
+  animation: festive-glow 2.8s ease-in-out infinite alternate;
+}
+.festive-lights i::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 15%;
+  right: 15%;
+  height: 6px;
+  background: #32664e;
+  border: 1px solid #528c70;
+  border-radius: 3px 3px 1px 1px;
+}
+.festive-lights i:nth-child(4n + 2),
+.festive-lights i:nth-child(4n + 4) {
+  transform: rotate(-12deg);
+}
+.festive-lights i:nth-child(4n + 3) { transform: rotate(12deg); }
 .festive-snowbank { position:absolute; bottom:0; left:0; right:0; height:22px; background:radial-gradient(ellipse 36px 19px at 36px 23px,#f4fbff 98%,transparent 100%) 0 0/72px 24px repeat-x; opacity:.92; }
 .festive-snowbank--swept { animation:festive-bank 16s linear both; }
 .festive-sleigh { position:absolute; left:0; width:clamp(190px, 42vw, 340px); animation:festive-flight 9s linear both; }
@@ -39,7 +79,7 @@
 .festive-penguin--left { left:0; top:42%; animation:festive-peek-left 5s ease-in-out both; }
 .festive-penguin--right { right:0; top:42%; animation:festive-peek-right 5s ease-in-out both; }
 .festive-eyes { transform-origin:57px 42px; animation:festive-blink 3s infinite; }
-@keyframes festive-glow { from { opacity:.45; } to { opacity:1; } }
+@keyframes festive-glow { from { opacity:.85; } to { opacity:1; } }
 @keyframes festive-flight { from { transform:translate3d(-110% , 85px,0) rotate(-8deg); } to { transform:translate3d(105vw,-100px,0) rotate(-8deg); } }
 @keyframes festive-walk { from { transform:translateX(-120%); } to { transform:translateX(105vw); } }
 @keyframes festive-waddle { from { transform:rotate(-3deg); } to { transform:rotate(3deg); } }
@@ -48,5 +88,12 @@
 @keyframes festive-peek-left { 0%,100% { transform:translateX(-105%) rotate(15deg); } 20%,80% { transform:translateX(-25%) rotate(15deg); } }
 @keyframes festive-peek-right { 0%,100% { transform:translateX(105%) rotate(-15deg); } 20%,80% { transform:translateX(25%) rotate(-15deg); } }
 @keyframes festive-blink { 0%,45%,49%,100% { transform:scaleY(1); } 47% { transform:scaleY(.12); } }
-@media (max-width:600px) { .festive-lights i:nth-child(2n) { display:none; } }
+@media (max-width: 760px) {
+  /* Keep the entire four-color sequence on narrow screens. */
+  .festive-lights i:nth-child(n + 21) { display: none; }
+  .festive-lights i { width: 11px; height: 21px; box-shadow: 0 0 5px 1px var(--bulb), 0 0 10px 2px var(--bulb); }
+}
+@media (max-width: 360px) {
+  .festive-lights i:nth-child(n + 17) { display: none; }
+}
 @media (prefers-reduced-motion:reduce) { .festive-lights i { animation:none; } .festive-sleigh,.festive-penguin { display:none; } .festive-snowbank { animation:none; } }

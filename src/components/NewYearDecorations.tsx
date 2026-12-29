@@ -49,24 +49,43 @@ export function NewYearMonigote({ burning }: { burning: boolean }) {
 export function NewYearWidow() {
   return <div className="festive-widow" aria-hidden="true">
     <div className="festive-widow-message">¡Una caridad<br/>para el viejito!</div>
-    <svg viewBox="0 0 100 154" width="100%" height="100%">
-      <ellipse cx="50" cy="148" rx="40" ry="6" fill="#081b24" opacity=".45"/>
-      <path d="M25 70Q49 58 76 72L91 145Q50 153 9 145Z" fill="#17191d" stroke="#080a0d" strokeWidth="2"/>
-      <path d="M27 82Q50 96 75 82L82 132Q50 141 18 132Z" fill="#2c3036" opacity=".9"/>
-      <path d="M22 73Q7 87 5 112M76 73Q92 86 95 111" fill="none" stroke="#17191d" strokeWidth="10" strokeLinecap="round"/>
-      <circle cx="50" cy="43" r="21" fill="#e2ac83" stroke="#8f5d4a" strokeWidth="1.5"/>
-      <path d="M30 43Q32 22 50 20Q69 21 71 43L67 67Q50 78 33 66Z" fill="#14161a"/>
-      <path d="M34 49Q50 57 67 49L65 66Q50 75 36 65Z" fill="#e4b087"/>
-      <path d="M41 45h2m14 0h2" stroke="#372722" strokeWidth="2.2" strokeLinecap="round"/>
-      <path d="M44 57Q50 61 56 57" fill="none" stroke="#9c5f57" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M22 29Q50 4 79 29L73 39H27Z" fill="#0e1014" stroke="#050609" strokeWidth="2"/>
-      <path d="M27 29H73" stroke="#5c626a" strokeWidth="3"/>
-      <path d="M30 72Q50 84 70 72" fill="none" stroke="#b52f3e" strokeWidth="8"/>
-      <path d="M8 110Q23 99 37 111L31 119Q18 115 8 122Z" fill="#d9a47d" stroke="#8f5d4a" strokeWidth="1.2"/>
-      <path d="M63 111Q78 99 93 110L91 122Q78 115 66 120Z" fill="#d9a47d" stroke="#8f5d4a" strokeWidth="1.2"/>
-      <path d="M14 128Q50 139 86 128" fill="none" stroke="#b52f3e" strokeWidth="3" opacity=".8"/>
+    <svg viewBox="0 0 100 160" width="100%" height="100%">
+      <ellipse cx="50" cy="153" rx="39" ry="5" fill="#081b24" opacity=".42"/>
+
+      {/* Vestido negro amplio y silueta femenina. */}
+      <path d="M37 73Q50 67 64 74L86 145Q50 154 14 145Z" fill="#17191e" stroke="#080a0e" strokeWidth="2"/>
+      <path d="M24 107Q50 119 76 107L83 142Q50 151 17 142Z" fill="#292d34"/>
+      <path d="M25 79Q13 88 8 111M75 79Q87 88 92 111" fill="none" stroke="#15171b" strokeWidth="9" strokeLinecap="round"/>
+
+      {/* Blusa, cuello y pañuelo rojo. */}
+      <path d="M36 68Q50 62 65 69L70 91Q50 100 30 91Z" fill="#f4eee5" stroke="#bdb4aa" strokeWidth="1.5"/>
+      <path d="M37 70 50 83 64 70" fill="none" stroke="#30343b" strokeWidth="2"/>
+      <path d="M31 72Q50 84 69 72L65 86Q50 95 35 86Z" fill="#b62f40" stroke="#79212d" strokeWidth="1.3"/>
+
+      {/* Cabello largo y rostro claramente femenino. */}
+      <path d="M28 43Q29 20 50 18Q72 20 73 44L69 78Q62 86 50 86Q38 86 31 78Z" fill="#17171b"/>
+      <circle cx="50" cy="46" r="18" fill="#e4ae86" stroke="#8e5c4a" strokeWidth="1.4"/>
+      <path d="M34 44Q35 24 50 23Q66 24 67 44L62 37Q50 42 38 36Z" fill="#202126"/>
+      <path d="M34 48Q29 62 35 73M66 48Q72 62 65 74" fill="none" stroke="#17171b" strokeWidth="6" strokeLinecap="round"/>
+      <path d="M41 46h2m14 0h2" stroke="#352421" strokeWidth="2" strokeLinecap="round"/>
+      <path d="M39 43q3-3 6 0m10 0q3-3 6 0" fill="none" stroke="#352421" strokeWidth="1.4" strokeLinecap="round"/>
+      <path d="M45 57Q50 60 55 57" fill="none" stroke="#a34850" strokeWidth="1.6" strokeLinecap="round"/>
+      <circle cx="36" cy="51" r="1.6" fill="#d87477"/><circle cx="64" cy="51" r="1.6" fill="#d87477"/>
+
+      {/* Sombrero negro con cinta roja y velo. */}
+      <path d="M24 30Q50 5 76 30L71 38H29Z" fill="#101116" stroke="#050609" strokeWidth="2"/>
+      <path d="M18 34Q50 26 82 34L78 40H22Z" fill="#0b0c10" stroke="#050609" strokeWidth="2"/>
+      <path d="M28 29Q50 35 72 29" fill="none" stroke="#bd3545" strokeWidth="3"/>
+      <path d="M68 36Q82 49 77 66" fill="none" stroke="#4b4d55" strokeWidth="2" opacity=".7"/>
+
+      {/* Manos y cartera. */}
+      <path d="M8 110Q20 101 31 110L28 118Q17 114 9 121Z" fill="#e0a87f" stroke="#8e5c4a" strokeWidth="1.2"/>
+      <path d="M69 110Q80 101 92 110L91 121Q80 114 71 119Z" fill="#e0a87f" stroke="#8e5c4a" strokeWidth="1.2"/>
+      <path d="M68 108Q78 99 86 108L83 125H68Z" fill="#4b2028" stroke="#241117" strokeWidth="1.5"/>
+      <path d="M72 108Q76 101 80 108" fill="none" stroke="#d9a47d" strokeWidth="2"/>
+      <path d="M34 145Q50 149 66 145" fill="none" stroke="#b62f40" strokeWidth="3"/>
     </svg>
-  </div>; 
+  </div>;
 }
 
 const bursts = [

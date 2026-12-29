@@ -309,10 +309,10 @@
 .festive-widow {
   position: absolute;
   z-index: 3;
-  right: clamp(82px, 11vw, 140px);
+  right: calc(var(--festive-monigote-width, 100px) + clamp(34px, 4vw, 52px));
   bottom: 3px;
-  width: clamp(58px, 8vw, 92px);
-  aspect-ratio: 100 / 154;
+  width: clamp(52px, 7vw, 82px);
+  aspect-ratio: 100 / 160;
   line-height: 0;
   isolation: isolate;
 }
@@ -325,16 +325,16 @@
   position: absolute;
   z-index: 2;
   left: 50%;
-  bottom: calc(100% - 3px);
+  bottom: calc(100% + 2px);
   transform: translateX(-50%);
   width: max-content;
-  max-width: 170px;
-  padding: 5px 8px;
+  max-width: 124px;
+  padding: 4px 6px;
   border: 2px solid #202329;
   border-radius: 9px;
   background: #fffdf4;
   color: #202329;
-  font: 800 clamp(8px, 1.1vw, 13px)/1.1 Arial, sans-serif;
+  font: 800 clamp(8px, 1vw, 12px)/1.1 Arial, sans-serif;
   text-align: center;
   white-space: nowrap;
   box-shadow: 0 2px 0 rgba(0,0,0,.18);

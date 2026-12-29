@@ -45,6 +45,30 @@ export function NewYearMonigote({ burning }: { burning: boolean }) {
   </div>;
 }
 
+
+export function NewYearWidow() {
+  return <div className="festive-widow" aria-hidden="true">
+    <div className="festive-widow-message">¡Una caridad<br/>para el viejito!</div>
+    <svg viewBox="0 0 100 154" width="100%" height="100%">
+      <ellipse cx="50" cy="148" rx="40" ry="6" fill="#081b24" opacity=".45"/>
+      <path d="M25 70Q49 58 76 72L91 145Q50 153 9 145Z" fill="#17191d" stroke="#080a0d" strokeWidth="2"/>
+      <path d="M27 82Q50 96 75 82L82 132Q50 141 18 132Z" fill="#2c3036" opacity=".9"/>
+      <path d="M22 73Q7 87 5 112M76 73Q92 86 95 111" fill="none" stroke="#17191d" strokeWidth="10" strokeLinecap="round"/>
+      <circle cx="50" cy="43" r="21" fill="#e2ac83" stroke="#8f5d4a" strokeWidth="1.5"/>
+      <path d="M30 43Q32 22 50 20Q69 21 71 43L67 67Q50 78 33 66Z" fill="#14161a"/>
+      <path d="M34 49Q50 57 67 49L65 66Q50 75 36 65Z" fill="#e4b087"/>
+      <path d="M41 45h2m14 0h2" stroke="#372722" strokeWidth="2.2" strokeLinecap="round"/>
+      <path d="M44 57Q50 61 56 57" fill="none" stroke="#9c5f57" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M22 29Q50 4 79 29L73 39H27Z" fill="#0e1014" stroke="#050609" strokeWidth="2"/>
+      <path d="M27 29H73" stroke="#5c626a" strokeWidth="3"/>
+      <path d="M30 72Q50 84 70 72" fill="none" stroke="#b52f3e" strokeWidth="8"/>
+      <path d="M8 110Q23 99 37 111L31 119Q18 115 8 122Z" fill="#d9a47d" stroke="#8f5d4a" strokeWidth="1.2"/>
+      <path d="M63 111Q78 99 93 110L91 122Q78 115 66 120Z" fill="#d9a47d" stroke="#8f5d4a" strokeWidth="1.2"/>
+      <path d="M14 128Q50 139 86 128" fill="none" stroke="#b52f3e" strokeWidth="3" opacity=".8"/>
+    </svg>
+  </div>; 
+}
+
 const bursts = [
   {x:12,y:14,color:'#ffcd65',delay:-1.6,size:155}, {x:82,y:17,color:'#f09ab4',delay:-3.9,size:180},
   {x:50,y:38,color:'#71dfff',delay:-5.1,size:185}, {x:18,y:62,color:'#8ceabf',delay:-4.4,size:150},

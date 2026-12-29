@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { seasonalDates } from './seasonalDates';
-import { NewYearMonigote } from './NewYearDecorations';
+import { NewYearMonigote, NewYearWidow } from './NewYearDecorations';
 
 // Retain the existing exported calendar helper.
 export function kingsJourney(date: Date): number {
@@ -119,11 +120,57 @@ function Elf() {
 export default function ChristmasScene({ date }: { date: Date }) {
   const season = seasonalDates(date);
   const progress = season.journey;
+  const [viewport, setViewport] = useState(() => ({
+    width: typeof window === 'undefined' ? 1200 : window.innerWidth,
+    height: typeof window === 'undefined' ? 800 : window.innerHeight,
+  }));
+
+  useEffect(() => {
+    const update = () => setViewport({ width: window.innerWidth, height: window.innerHeight });
+    update();
+    window.addEventListener('resize', update);
+    window.visualViewport?.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('resize', update);
+      window.visualViewport?.removeEventListener('resize', update);
+    };
+  }, []);
+
+  // CSS no admite de forma compatible la multiplicación de longitudes dentro
+  // de calc(). Calculamos la trayectoria en píxeles para que funcione también
+  // en teléfonos y el avance sea visible durante toda la temporada.
+  const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+  const compact = viewport.width <= 600;
+  let mangerWidth = compact ? clamp(viewport.width * 0.35, 112, 156) : clamp(viewport.width * 0.19, 154, 224);
+  let kingsWidth = compact ? clamp(viewport.width * 0.20, 64, 95) : clamp(viewport.width * 0.12, 94, 146);
+  if (viewport.height <= 480) {
+    mangerWidth = 114;
+    kingsWidth = 65;
+  }
+
+  const startLeft = viewport.width - 4 - kingsWidth;
+  const endLeft = viewport.width / 2 - mangerWidth / 2 - kingsWidth - 9;
+  const kingsLeft = startLeft + (endLeft - startLeft) * progress;
+  const baseBottom = 4 + (1 - progress) * (viewport.height <= 480 ? 24 : 38);
+  const monigoteWidth = compact ? clamp(viewport.width * 0.16, 57, 67) : clamp(viewport.width * 0.10, 74, 116);
+  const kingsBottom = viewport.height <= 480 && season.monigote
+    ? 72
+    : season.monigote && viewport.width <= 900
+      ? Math.max(baseBottom, monigoteWidth * 154 / 108 + 7)
+      : baseBottom;
+
+  const kingsStyle = {
+    left: kingsLeft + 'px',
+    right: 'auto',
+    bottom: kingsBottom + 'px',
+    transform: 'scale(' + (0.68 + 0.32 * progress) + ')',
+  } as CSSProperties;
+
   return <div className={'festive-ground'+(season.monigote ? ' festive-ground--monigote' : '')}>
     <div className="festive-tree"><Tree/></div>
     <div className={'festive-nativity'+(season.born ? ' festive-nativity--born' : '')}><Nativity born={season.born}/></div>
-    <div className="festive-kings" style={{ '--journey': progress } as CSSProperties}><Kings/></div>
+    <div className="festive-kings" style={kingsStyle}><Kings/></div>
     <div className="festive-elf"><Elf/></div>
-    {season.monigote && <NewYearMonigote burning={season.burning}/> }
+    {season.monigote && <><NewYearMonigote burning={season.burning}/><NewYearWidow/></>}
   </div>;
 }

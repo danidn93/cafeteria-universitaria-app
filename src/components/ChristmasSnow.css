@@ -140,11 +140,10 @@
 .festive-kings {
   width: var(--kings-width, 140px);
   aspect-ratio: 150 / 94;
-  right: calc(4px + var(--journey) * (50% - var(--manger-width) / 2 - var(--kings-width) - 9px));
-  bottom: calc(4px + (1 - var(--journey)) * 38px);
+  right: 4px;
+  bottom: 4px;
   transform-origin: bottom right;
-  transform: scale(calc(.68 + .32 * var(--journey)));
-  transition: right 1s ease, bottom 1s ease, transform 1s ease;
+  transition: left 1s ease, bottom 1s ease, transform 1s ease;
 }
 .festive-tree-light, .festive-tree-star, .festive-nativity-star {
   animation: festive-ornament-glow 3.4s ease-in-out infinite alternate;
@@ -307,6 +306,52 @@
   16%, 100% { opacity: 0; transform: translate(-50%,50%) scale(1.25); }
 }
 
+.festive-widow {
+  position: absolute;
+  z-index: 3;
+  right: clamp(82px, 11vw, 140px);
+  bottom: 3px;
+  width: clamp(58px, 8vw, 92px);
+  aspect-ratio: 100 / 154;
+  line-height: 0;
+  isolation: isolate;
+}
+.festive-widow > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.festive-widow-message {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(100% - 3px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 170px;
+  padding: 5px 8px;
+  border: 2px solid #202329;
+  border-radius: 9px;
+  background: #fffdf4;
+  color: #202329;
+  font: 800 clamp(8px, 1.1vw, 13px)/1.1 Arial, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(0,0,0,.18);
+}
+.festive-widow-message::after {
+  content: '';
+  position: absolute;
+  left: 24%;
+  bottom: -8px;
+  width: 12px;
+  height: 12px;
+  background: #fffdf4;
+  border-right: 2px solid #202329;
+  border-bottom: 2px solid #202329;
+  transform: rotate(45deg);
+}
+
 /* Behind content, inside the existing fixed dark blue background. */
 .festive-fireworks {
   position: absolute; inset: 0; overflow: hidden; pointer-events: none;
@@ -325,10 +370,7 @@
   70%, 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.2); }
 }
 @media (max-width: 900px) {
-  .festive-ground--monigote .festive-kings {
-    bottom: max(calc(4px + (1 - var(--journey)) * 38px),
-      calc(var(--festive-monigote-width, 74px) * 154 / 108 + 7px));
-  }
+  .festive-ground--monigote .festive-kings { bottom: 72px; }
 }
 @media (max-width: 600px) {
   .unemi.unemi--christmas.unemi--monigote {

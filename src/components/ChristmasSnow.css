@@ -242,6 +242,12 @@
   to { text-shadow: 0 2px 0 #a7681c, 0 0 14px #ffb73caa; }
 }
 
+/* In the New Year scene, keep only the elements with enough room to breathe. */
+.unemi.unemi--christmas.unemi--monigote .festive-tree,
+.unemi.unemi--christmas.unemi--monigote .festive-elf {
+  display: none;
+}
+
 /* The effigy is present Dec 26–31; the order action stays above it. */
 .unemi.unemi--christmas.unemi--monigote {
   --festive-monigote-width: clamp(74px, 10vw, 116px);
@@ -309,7 +315,8 @@
 .festive-widow {
   position: absolute;
   z-index: 3;
-  right: calc(var(--festive-monigote-width, 100px) + clamp(34px, 4vw, 52px));
+  left: clamp(8px, 2.5vw, 32px);
+  right: auto;
   bottom: 3px;
   width: clamp(52px, 7vw, 82px);
   aspect-ratio: 100 / 160;
